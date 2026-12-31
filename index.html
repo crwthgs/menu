@@ -2,46 +2,66 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu da Nala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f5f2fb;--card:#fff;--fg:#1d1830;--sub:#6b6482;--ac:#6d3fd1}
-@media(prefers-color-scheme:dark){:root{--bg:#120f1d;--card:#1e1930;--fg:#efeafc;--sub:#a79fc4;--ac:#a783ff}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif;padding:16px}
-main{max-width:520px;margin:auto}
-h1{font-size:1.5rem;margin:4px 0}
-p{color:var(--sub);margin:4px 0 14px}
-details{background:var(--card);border-radius:14px;margin-bottom:10px;padding:0 14px}
-summary{font-weight:700;padding:14px 0;cursor:pointer}
-h2{font-size:.9rem;color:var(--ac);margin:12px 0 4px}
-button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #8883;color:inherit;font:inherit;padding:10px 0}
-b{color:var(--ac)}
-small{display:block;color:var(--sub)}
-#aviso{position:fixed;left:16px;right:16px;bottom:16px;background:var(--ac);color:#fff;padding:12px;border-radius:12px;text-align:center}
+:root{color-scheme:light dark;--bg:#faf8ff;--fg:#1e1138;--sub:#6a5b8a;--ac:#7c3aed;--suave:#ede7ff;--linha:#ddd2fb}
+@media(prefers-color-scheme:dark){:root{--bg:#140d24;--fg:#f3efff;--sub:#b4a7d6;--ac:#c4b5fd;--suave:#2b1c4d;--linha:#3d2a68}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;text-align:center;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+header{padding:calc(14vh + env(safe-area-inset-top)) 20px 24px}
+h1{font-size:1.9rem;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0 0 10px;color:var(--ac)}
+header p{margin:0 auto;max-width:40ch;color:var(--sub)}
+main{max-width:680px;margin:auto;padding:0 16px}
+#busca{display:block;width:100%;margin:0 0 24px;padding:16px 22px;font:inherit;font-size:16px;text-align:center;color:var(--fg);background:var(--bg);border:1px solid var(--linha);border-radius:28px;box-shadow:0 4px 14px #0000000f}
+@media(prefers-color-scheme:dark){#busca{background:var(--suave)}}
+details{background:var(--suave);border:1px solid var(--linha);border-radius:18px;margin-bottom:8px;overflow:hidden}
+summary{font-weight:500;padding:14px 16px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--linha)}
+details[open]>summary{background:#6d28d9;color:#fff}
+details[open]>summary span{color:#ede7ff}
+summary span{margin-left:8px;font-size:.85rem;font-weight:400;color:var(--sub)}
+h2{font-size:.9rem;font-weight:600;color:var(--sub);margin:18px 0 4px}
+.item{display:block;width:calc(100% - 16px);margin:0 8px 2px;padding:10px;background:none;border:0;border-radius:10px;color:inherit;font:inherit;text-align:center}
+.item:last-child{margin-bottom:8px}
+button.item{cursor:pointer}
+button.item:hover{background:var(--bg)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.item b{display:block;font-weight:600;color:var(--ac)}
+small{font-size:.9rem;color:var(--sub)}
+#vazio{color:var(--sub)}
+#aviso{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:340px;margin:auto;background:#5b21b6;color:#fff;padding:12px 18px;border-radius:24px}
 </style>
 </head>
 <body>
+<header>
+<h1>Como posso te ajudar?</h1>
+<p>Toque num comando para copiar e depois cole no chat.</p>
+</header>
 <main>
-<h1>✨ Nala</h1>
-<p>Toque num comando para copiar e depois cole no chat. Ou chame <b>Nala</b>, me marque ou responda uma mensagem minha.</p>
+<input id="busca" type="search" placeholder="Buscar comando ou função" aria-label="Buscar comando ou função">
 <div id="menu"></div>
+<p id="vazio" hidden>Nenhum comando encontrado. Tente outra palavra.</p>
 </main>
-<div id="aviso" hidden></div>
+<div id="aviso" role="status" hidden></div>
 <script>
-// "#Título" é subtítulo; "comando|descrição" é um item
 const MENU = [
-['conversa','💬 Conversa',['Nala|Me chame, me marque ou responda uma mensagem minha','|Mande uma nota de voz (no privado, ou respondendo a mim) e eu respondo em áudio']],
-['downloads','📥 Downloads',['.play|Música do YouTube','.video|Vídeo do YouTube','.tk a|TikTok, só o áudio','.ig a|Instagram, só o áudio','.pin|Foto ou vídeo do Pinterest','.tk|TikTok, vídeo ou carrossel','.ig|Instagram: foto, vídeo ou reel','.twitter|Vídeo ou foto do X/Twitter','.livro|Livros em PDF (você escolhe 1 de 3)','.arte|Livros, filmes e séries para Android e iOS (com VPN)']],
-['dev','💻 Dev',['.dev limpar|Esquece o código desta conversa','.dev|<pedido>: cria ou edita código, bancos, sistemas','.dev|Respondendo a um código ou arquivo, continua de onde parou']],
-['midia','🖼️ Mídia',['.removebg|Remove o fundo de uma foto','.toimg|Figurinha vira imagem ou GIF','.removebg s|Remove o fundo e vira figurinha']],
-['diversao','🎮 Diversão',['.tarot|[pergunta]: leitura de 3 cartas em áudio','.s|Criar figurinha (imagem, vídeo, GIF ou link)','.s real|Variação da figurinha','.s esticar|Variação da figurinha','.s pixelar|Variação da figurinha','.saudio|Figurinha com som (áudio, vídeo ou link)']],
-['harry','🧙 Nala Potter',[
-'#🏰 Começar','.chapeu|Descobre a sua casa (pode virar Elfo Doméstico)','.perfil|[@pessoa] Moedas, casa, nível e mascotes','.perfil sair|Sai da casa e vira Elfo Doméstico até ser convidado','.inventario|[@pessoa] Cofre da casa, dívida e itens','.nivel|[@pessoa] Nível e título em Hogwarts','.varinha|[@pessoa] Sorteia a varinha e os atributos','.feiticos|[@pessoa] Feitiços do seu nível, com vantagem no duelo','.minhacasa|Posição, cofre, missão e destaques da casa',
-'#💰 Moedas e progresso','.trabalhar|1 turno por hora, até 6 por dia, com moedas e XP','.trabalhar escolher|<profissão>: Auror, Curandeiro, Professor ou Duende','.gringotes|Loja de itens','.gringotes comprar|<item>: compra um item','.loteria|Raspe e ganhe moedas na hora (até 100 por dia)','.doar|@pessoa <quantia>, com taxa de 5% para o cofre da casa','.mascote|Até 2 mascotes: coruja, gato, sapo, fênix, cobra, hipogrifo, dragão ou coelho','.mascote adotar macaco|Exclusivo de quem completar todas as conquistas 🐒','.conquistas|Medalhas com progresso e recompensas',
-'#⚔️ Casas e disputas','.cofre|Moedas do cofre','.cofre add|<quantia>: coloca no cofre','.cofre remover|<quantia>: tira do cofre','.melhorias|Bônus para a casa: moedas, barreira anti-Dementador, patrono','.missao|A casa que completar primeiro leva moedas','.ranking|[bruxos|casas] Quem tem mais XP','.membros|[casa] Bruxos da casa neste grupo','.accio|<casa>: puxa moedas de outro cofre (abate empréstimo)','.convidar|@elfo (admin de casa): convida um Elfo','.convidar aceitar|(Elfo) Aceita o convite','.chamarcasa|Invoca os membros da casa','.duelo|@pessoa: 3 rounds, o vencedor leva moedas e XP','.expelliarmus|Desarma alguém',
-'#👻 Eventos no grupo','.pegar|🦉 Pega o pacote da coruja antes dos outros','.patrono|👻 Todos atacam o Dementador Gigante em até 15 minutos','|🕯️ O Dementador rouba moedas; nível 6+ pode repeli-lo com o Expecto Patronum']],
-['administracao','🛡️ Administração',['.add|Adicionar pelo número','.ban|Remover alguém','.kick|Remover alguém','.convocar|Chamar todo mundo','.silencio|[min] Silencia alguém','.promover|Dar admin','.rebaixar|Tirar admin','.finite|Desfaz o Expelliarmus e o Silencio','.avadakedavra|Remover com um GIF do Voldemort','.expelliarmus|Apaga a mensagem e ignora por 10 min (admins de graça)']],
-['utilidades','🛠️ Utilidades',['.menu|Abrir este menu','.report|Falar com o Fagundes (bug ou sugestão)']]
+['conversa','Conversa',['Nala|Me chame, me marque ou responda uma mensagem minha','|Mande uma nota de voz (no privado, ou respondendo a mim) e eu respondo em áudio']],
+['downloads','Downloads',['.play|Música do YouTube','.video|Vídeo do YouTube','.tk a|TikTok, só o áudio','.ig a|Instagram, só o áudio','.pin|Foto ou vídeo do Pinterest','.tk|TikTok, vídeo ou carrossel','.ig|Instagram: foto, vídeo ou reel','.twitter|Vídeo ou foto do X/Twitter','.livro|Livros em PDF (você escolhe 1 de 3)','.arte|Livros, filmes e séries para Android e iOS (com VPN)']],
+['dev','Dev',['.dev limpar|Esquece o código desta conversa','.dev|<pedido>: cria ou edita código, bancos, sistemas','.dev|Respondendo a um código ou arquivo, continua de onde parou']],
+['midia','Mídia',['.removebg|Remove o fundo de uma foto','.toimg|Figurinha vira imagem ou GIF','.removebg s|Remove o fundo e vira figurinha']],
+['diversao','Diversão',['.tarot|[pergunta]: leitura de 3 cartas em áudio','.s|Criar figurinha (imagem, vídeo, GIF ou link)','.s real|Variação da figurinha','.s esticar|Variação da figurinha','.s pixelar|Variação da figurinha','.saudio|Figurinha com som (áudio, vídeo ou link)']],
+['harry','Nala Potter',[
+'#Começar','.chapeu|Descobre a sua casa (pode virar Elfo Doméstico)','.perfil|[@pessoa] Moedas, casa, nível e mascotes','.perfil sair|Sai da casa e vira Elfo Doméstico até ser convidado','.inventario|[@pessoa] Cofre da casa, dívida e itens','.nivel|[@pessoa] Nível e título em Hogwarts','.varinha|[@pessoa] Sorteia a varinha e os atributos','.feiticos|[@pessoa] Feitiços do seu nível, com vantagem no duelo','.minhacasa|Posição, cofre, missão e destaques da casa',
+'#Moedas e progresso','.trabalhar|1 turno por hora, até 6 por dia, com moedas e XP','.trabalhar escolher|<profissão>: Auror, Curandeiro, Professor ou Duende','.gringotes|Loja de itens','.gringotes comprar|<item>: compra um item','.loteria|Raspe e ganhe moedas na hora (até 100 por dia)','.doar|@pessoa <quantia>, com taxa de 5% para o cofre da casa','.mascote|Até 2 mascotes: coruja, gato, sapo, fênix, cobra, hipogrifo, dragão ou coelho','.mascote adotar macaco|Exclusivo de quem completar todas as conquistas 🐒','.conquistas|Medalhas com progresso e recompensas',
+'#Casas e disputas','.cofre|Moedas do cofre','.cofre add|<quantia>: coloca no cofre','.cofre remover|<quantia>: tira do cofre','.melhorias|Bônus para a casa: moedas, barreira anti-Dementador, patrono','.missao|A casa que completar primeiro leva moedas','.ranking|[bruxos|casas] Quem tem mais XP','.membros|[casa] Bruxos da casa neste grupo','.accio|<casa>: puxa moedas de outro cofre (abate empréstimo)','.convidar|@elfo (admin de casa): convida um Elfo','.convidar aceitar|(Elfo) Aceita o convite','.chamarcasa|Invoca os membros da casa','.duelo|@pessoa: 3 rounds, o vencedor leva moedas e XP','.expelliarmus|Desarma alguém',
+'#Eventos no grupo','.pegar|🦉 Pega o pacote da coruja antes dos outros','.patrono|👻 Todos atacam o Dementador Gigante em até 15 minutos','|🕯️ O Dementador rouba moedas; nível 6+ pode repeli-lo com o Expecto Patronum']],
+['administracao','Administração',['.add|Adicionar pelo número','.ban|Remover alguém','.kick|Remover alguém','.convocar|Chamar todo mundo','.silencio|[min] Silencia alguém','.promover|Dar admin','.rebaixar|Tirar admin','.finite|Desfaz o Expelliarmus e o Silencio','.avadakedavra|Remover com um GIF do Voldemort','.expelliarmus|Apaga a mensagem e ignora por 10 min (admins de graça)']],
+['utilidades','Utilidades',['.menu|Abrir este menu','.report|Falar com o Fagundes (bug ou sugestão)']]
 ]
 
 const criar = (tag, texto, pai) => {
@@ -62,18 +82,40 @@ function copiar(texto) {
   else avisar(false)
 }
 
+MENU.sort((a, b) => a[1].length - b[1].length)
+
 for (const [id, titulo, itens] of MENU) {
   const bloco = criar('details', '', menu)
   bloco.id = id
-  criar('summary', titulo, bloco)
+  const total = itens.filter((i) => i[0] !== '#' && i[0] !== '|').length
+  criar('span', total + (total === 1 ? ' comando' : ' comandos'), criar('summary', titulo, bloco))
   for (const item of itens) {
     if (item[0] === '#') { criar('h2', item.slice(1), bloco); continue }
     const corte = item.indexOf('|')
     const cmd = item.slice(0, corte)
     const linha = criar(cmd ? 'button' : 'p', '', bloco)
-    if (cmd) { criar('b', cmd, linha); linha.onclick = () => copiar(cmd) }
+    linha.className = 'item'
+    if (cmd) { linha.type = 'button'; criar('b', cmd, linha); linha.onclick = () => copiar(cmd) }
     criar('small', item.slice(corte + 1), linha)
   }
+}
+
+const limpar = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+let abertos
+busca.oninput = () => {
+  const termo = limpar(busca.value.trim())
+  const blocos = [...menu.children]
+  if (termo && !abertos) abertos = blocos.map((b) => b.open)
+  blocos.forEach((bloco, i) => {
+    const itens = [...bloco.querySelectorAll('.item')]
+    for (const el of itens) el.hidden = !limpar(el.textContent).includes(termo)
+    for (const h of bloco.querySelectorAll('h2')) h.hidden = !!termo
+    bloco.hidden = itens.every((el) => el.hidden)
+    if (termo) bloco.open = true
+    else if (abertos) bloco.open = abertos[i]
+  })
+  if (!termo) abertos = null
+  vazio.hidden = blocos.some((b) => !b.hidden)
 }
 
 const atual = document.getElementById(location.hash.slice(1))
