@@ -3,43 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Menu da Nala</title>
+<title>Menu Nala</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#faf8ff;--fg:#1e1138;--sub:#6a5b8a;--ac:#7c3aed;--suave:#ede7ff;--linha:#ddd2fb}
-@media(prefers-color-scheme:dark){:root{--bg:#140d24;--fg:#f3efff;--sub:#b4a7d6;--ac:#c4b5fd;--suave:#2b1c4d;--linha:#3d2a68}}
+:root{color-scheme:light dark;interpolate-size:allow-keywords;--bg:#fbfaff;--card:#fff;--fg:#1c1430;--sub:#675f7c;--ac:#6d28d9;--suave:#f3effd;--linha:#e7e1f4}
+@media(prefers-color-scheme:dark){:root{--bg:#120d1e;--card:#1a1429;--fg:#f0edf8;--sub:#aba3c0;--ac:#bda6ff;--suave:#251c3b;--linha:#2e2546}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;text-align:center;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-header{padding:calc(14vh + env(safe-area-inset-top)) 20px 24px}
-h1{font-size:1.9rem;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0 0 10px;color:var(--ac)}
-header p{margin:0 auto;max-width:40ch;color:var(--sub)}
-main{max-width:680px;margin:auto;padding:0 16px}
-#busca{display:block;width:100%;margin:0 0 24px;padding:16px 22px;font:inherit;font-size:16px;text-align:center;color:var(--fg);background:var(--bg);border:1px solid var(--linha);border-radius:28px;box-shadow:0 4px 14px #0000000f}
-@media(prefers-color-scheme:dark){#busca{background:var(--suave)}}
-details{background:var(--suave);border:1px solid var(--linha);border-radius:18px;margin-bottom:8px;overflow:hidden}
-summary{font-weight:500;padding:14px 16px;cursor:pointer;list-style:none}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+header,main,footer{width:100%;max-width:680px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{text-align:center;padding-top:calc(56px + env(safe-area-inset-top));padding-bottom:28px}
+h1{font-size:1.75rem;font-weight:600;letter-spacing:-.025em;line-height:1.25;margin:0 0 8px}
+header p{margin:0 auto;max-width:44ch;color:var(--sub)}
+main{padding-bottom:48px}
+#busca{display:block;width:100%;margin:0 0 20px;padding:13px 16px;font:inherit;font-size:16px;color:var(--fg);background:var(--card);border:1px solid var(--linha);border-radius:10px}
+#busca:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--suave)}
+#menu{background:var(--card);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+details+details{border-top:1px solid var(--linha)}
+summary{display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:600;cursor:pointer;list-style:none;transition:background .2s}
 summary::-webkit-details-marker{display:none}
-summary:hover{background:var(--linha)}
-details[open]>summary{background:#6d28d9;color:#fff}
-details[open]>summary span{color:#ede7ff}
-summary span{margin-left:8px;font-size:.85rem;font-weight:400;color:var(--sub)}
-h2{font-size:.9rem;font-weight:600;color:var(--sub);margin:18px 0 4px}
-.item{display:block;width:calc(100% - 16px);margin:0 8px 2px;padding:10px;background:none;border:0;border-radius:10px;color:inherit;font:inherit;text-align:center}
-.item:last-child{margin-bottom:8px}
-button.item{cursor:pointer}
-button.item:hover{background:var(--bg)}
+summary:hover{background:var(--suave)}
+summary span{margin-left:auto;font-size:.8rem;font-weight:400;color:var(--sub)}
+summary::after{content:"";width:7px;height:7px;border:solid var(--sub);border-width:0 1.5px 1.5px 0;rotate:45deg;transition:rotate .25s}
+details[open]>summary{color:var(--ac)}
+details[open]>summary::after{rotate:225deg}
+details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
+details[open]::details-content{height:auto}
+h2{margin:0;padding:14px 18px 8px;font-size:.8rem;font-weight:600;color:var(--sub);border-top:1px solid var(--linha)}
+.item{display:grid;grid-template-columns:minmax(0,11rem) 1fr;gap:16px;align-items:baseline;width:100%;margin:0;padding:11px 18px;text-align:left;background:none;border:0;border-top:1px solid var(--linha);color:inherit;font:inherit}
+p.item{display:block}
+button.item{cursor:pointer;transition:background .15s}
+button.item:hover{background:var(--suave)}
 :focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
-.item b{display:block;font-weight:600;color:var(--ac)}
-small{font-size:.9rem;color:var(--sub)}
-#vazio{color:var(--sub)}
-#aviso{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:340px;margin:auto;background:#5b21b6;color:#fff;padding:12px 18px;border-radius:24px}
+.item b{font-weight:500;color:var(--ac);overflow-wrap:anywhere}
+small{font-size:.875rem;color:var(--sub)}
+#vazio{color:var(--sub);text-align:center}
+footer{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:20px;padding-bottom:calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--linha);font-size:.85rem;color:var(--sub)}
+footer p{margin:0}
+footer a{color:var(--fg);font-weight:500;text-decoration:none}
+footer a:hover{color:var(--ac);text-decoration:underline}
+#aviso{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:340px;margin:auto;padding:12px 16px;border-radius:10px;background:#2e1065;color:#fff;text-align:center}
+@media(max-width:460px){.item{grid-template-columns:1fr;gap:2px}footer{justify-content:center;text-align:center;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){details::details-content{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){
+h1,header p,#busca,#menu>details{animation:surgir .5s cubic-bezier(.2,.7,.2,1) backwards}
+header p{animation-delay:.06s}
+#busca{animation-delay:.12s}
+#menu>details:nth-child(1){animation-delay:.18s}
+#menu>details:nth-child(2){animation-delay:.22s}
+#menu>details:nth-child(3){animation-delay:.26s}
+#menu>details:nth-child(4){animation-delay:.3s}
+#menu>details:nth-child(5){animation-delay:.34s}
+#menu>details:nth-child(n+6){animation-delay:.38s}
+#aviso{animation:surgir .25s ease-out}
+}
+@keyframes surgir{from{opacity:0;translate:0 8px}}
+button.item.copiado{background:var(--suave);box-shadow:inset 3px 0 0 var(--ac)}
+button.item.copiado b::after{content:" ✓"}
 </style>
 </head>
 <body>
 <header>
-<h1>Como posso te ajudar?</h1>
+<h1>Menu Nala</h1>
 <p>Toque num comando para copiar e depois cole no chat.</p>
 </header>
 <main>
@@ -47,8 +76,13 @@ small{font-size:.9rem;color:var(--sub)}
 <div id="menu"></div>
 <p id="vazio" hidden>Nenhum comando encontrado. Tente outra palavra.</p>
 </main>
+<footer>
+<p>Nala - 2019</p>
+<a href="https://www.instagram.com/crwth.gs/" target="_blank" rel="noopener noreferrer">Instagram: @crwth.gs</a>
+</footer>
 <div id="aviso" role="status" hidden></div>
 <script>
+
 const MENU = [
 ['conversa','Conversa',['Nala|Me chame, me marque ou responda uma mensagem minha','|Mande uma nota de voz (no privado, ou respondendo a mim) e eu respondo em áudio']],
 ['downloads','Downloads',['.play|Música do YouTube','.video|Vídeo do YouTube','.tk a|TikTok, só o áudio','.ig a|Instagram, só o áudio','.pin|Foto ou vídeo do Pinterest','.tk|TikTok, vídeo ou carrossel','.ig|Instagram: foto, vídeo ou reel','.twitter|Vídeo ou foto do X/Twitter','.livro|Livros em PDF (você escolhe 1 de 3)','.arte|Livros, filmes e séries para Android e iOS (com VPN)']],
@@ -71,8 +105,12 @@ const criar = (tag, texto, pai) => {
 }
 
 let timer
-function copiar(texto) {
+function copiar(texto, linha) {
   const avisar = (ok) => {
+    if (ok) {
+      linha.classList.add('copiado')
+      setTimeout(() => linha.classList.remove('copiado'), 1200)
+    }
     aviso.textContent = ok ? `${texto} copiado. Cole no chat!` : `Digite no chat: ${texto}`
     aviso.hidden = false
     clearTimeout(timer)
@@ -95,7 +133,7 @@ for (const [id, titulo, itens] of MENU) {
     const cmd = item.slice(0, corte)
     const linha = criar(cmd ? 'button' : 'p', '', bloco)
     linha.className = 'item'
-    if (cmd) { linha.type = 'button'; criar('b', cmd, linha); linha.onclick = () => copiar(cmd) }
+    if (cmd) { linha.type = 'button'; criar('b', cmd, linha); linha.onclick = () => copiar(cmd, linha) }
     criar('small', item.slice(corte + 1), linha)
   }
 }
@@ -108,7 +146,8 @@ busca.oninput = () => {
   if (termo && !abertos) abertos = blocos.map((b) => b.open)
   blocos.forEach((bloco, i) => {
     const itens = [...bloco.querySelectorAll('.item')]
-    for (const el of itens) el.hidden = !limpar(el.textContent).includes(termo)
+    const secao = limpar(bloco.querySelector('summary').firstChild.textContent).includes(termo)
+    for (const el of itens) el.hidden = !secao && !limpar(el.textContent).includes(termo)
     for (const h of bloco.querySelectorAll('h2')) h.hidden = !!termo
     bloco.hidden = itens.every((el) => el.hidden)
     if (termo) bloco.open = true
@@ -116,6 +155,7 @@ busca.oninput = () => {
   })
   if (!termo) abertos = null
   vazio.hidden = blocos.some((b) => !b.hidden)
+  menu.hidden = !vazio.hidden
 }
 
 const atual = document.getElementById(location.hash.slice(1))
