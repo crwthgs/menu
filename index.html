@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu da Nala</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f2fb;--card:#fff;--fg:#1d1830;--sub:#6b6482;--ac:#6d3fd1}
+@media(prefers-color-scheme:dark){:root{--bg:#120f1d;--card:#1e1930;--fg:#efeafc;--sub:#a79fc4;--ac:#a783ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif;padding:16px}
+main{max-width:520px;margin:auto}
+h1{font-size:1.5rem;margin:4px 0}
+p{color:var(--sub);margin:4px 0 14px}
+details{background:var(--card);border-radius:14px;margin-bottom:10px;padding:0 14px}
+summary{font-weight:700;padding:14px 0;cursor:pointer}
+h2{font-size:.9rem;color:var(--ac);margin:12px 0 4px}
+button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #8883;color:inherit;font:inherit;padding:10px 0}
+b{color:var(--ac)}
+small{display:block;color:var(--sub)}
+#aviso{position:fixed;left:16px;right:16px;bottom:16px;background:var(--ac);color:#fff;padding:12px;border-radius:12px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>✨ Nala</h1>
+<p>Toque num comando para copiar e depois cole no chat. Ou chame <b>Nala</b>, me marque ou responda uma mensagem minha.</p>
+<div id="menu"></div>
+</main>
+<div id="aviso" hidden></div>
+<script>
+// "#Título" é subtítulo; "comando|descrição" é um item
+const MENU = [
+['conversa','💬 Conversa',['Nala|Me chame, me marque ou responda uma mensagem minha','|Mande uma nota de voz (no privado, ou respondendo a mim) e eu respondo em áudio']],
+['downloads','📥 Downloads',['.play|Música do YouTube','.video|Vídeo do YouTube','.tk a|TikTok, só o áudio','.ig a|Instagram, só o áudio','.pin|Foto ou vídeo do Pinterest','.tk|TikTok, vídeo ou carrossel','.ig|Instagram: foto, vídeo ou reel','.twitter|Vídeo ou foto do X/Twitter','.livro|Livros em PDF (você escolhe 1 de 3)','.arte|Livros, filmes e séries para Android e iOS (com VPN)']],
+['dev','💻 Dev',['.dev limpar|Esquece o código desta conversa','.dev|<pedido>: cria ou edita código, bancos, sistemas','.dev|Respondendo a um código ou arquivo, continua de onde parou']],
+['midia','🖼️ Mídia',['.removebg|Remove o fundo de uma foto','.toimg|Figurinha vira imagem ou GIF','.removebg s|Remove o fundo e vira figurinha']],
+['diversao','🎮 Diversão',['.tarot|[pergunta]: leitura de 3 cartas em áudio','.s|Criar figurinha (imagem, vídeo, GIF ou link)','.s real|Variação da figurinha','.s esticar|Variação da figurinha','.s pixelar|Variação da figurinha','.saudio|Figurinha com som (áudio, vídeo ou link)']],
+['harry','🧙 Nala Potter',[
+'#🏰 Começar','.chapeu|Descobre a sua casa (pode virar Elfo Doméstico)','.perfil|[@pessoa] Moedas, casa, nível e mascotes','.perfil sair|Sai da casa e vira Elfo Doméstico até ser convidado','.inventario|[@pessoa] Cofre da casa, dívida e itens','.nivel|[@pessoa] Nível e título em Hogwarts','.varinha|[@pessoa] Sorteia a varinha e os atributos','.feiticos|[@pessoa] Feitiços do seu nível, com vantagem no duelo','.minhacasa|Posição, cofre, missão e destaques da casa',
+'#💰 Moedas e progresso','.trabalhar|1 turno por hora, até 6 por dia, com moedas e XP','.trabalhar escolher|<profissão>: Auror, Curandeiro, Professor ou Duende','.gringotes|Loja de itens','.gringotes comprar|<item>: compra um item','.loteria|Raspe e ganhe moedas na hora (até 100 por dia)','.doar|@pessoa <quantia>, com taxa de 5% para o cofre da casa','.mascote|Até 2 mascotes: coruja, gato, sapo, fênix, cobra, hipogrifo, dragão ou coelho','.mascote adotar macaco|Exclusivo de quem completar todas as conquistas 🐒','.conquistas|Medalhas com progresso e recompensas',
+'#⚔️ Casas e disputas','.cofre|Moedas do cofre','.cofre add|<quantia>: coloca no cofre','.cofre remover|<quantia>: tira do cofre','.melhorias|Bônus para a casa: moedas, barreira anti-Dementador, patrono','.missao|A casa que completar primeiro leva moedas','.ranking|[bruxos|casas] Quem tem mais XP','.membros|[casa] Bruxos da casa neste grupo','.accio|<casa>: puxa moedas de outro cofre (abate empréstimo)','.convidar|@elfo (admin de casa): convida um Elfo','.convidar aceitar|(Elfo) Aceita o convite','.chamarcasa|Invoca os membros da casa','.duelo|@pessoa: 3 rounds, o vencedor leva moedas e XP','.expelliarmus|Desarma alguém',
+'#👻 Eventos no grupo','.pegar|🦉 Pega o pacote da coruja antes dos outros','.patrono|👻 Todos atacam o Dementador Gigante em até 15 minutos','|🕯️ O Dementador rouba moedas; nível 6+ pode repeli-lo com o Expecto Patronum']],
+['administracao','🛡️ Administração',['.add|Adicionar pelo número','.ban|Remover alguém','.kick|Remover alguém','.convocar|Chamar todo mundo','.silencio|[min] Silencia alguém','.promover|Dar admin','.rebaixar|Tirar admin','.finite|Desfaz o Expelliarmus e o Silencio','.avadakedavra|Remover com um GIF do Voldemort','.expelliarmus|Apaga a mensagem e ignora por 10 min (admins de graça)']],
+['utilidades','🛠️ Utilidades',['.menu|Abrir este menu','.report|Falar com o Fagundes (bug ou sugestão)']]
+]
+
+const criar = (tag, texto, pai) => {
+  const el = document.createElement(tag)
+  el.textContent = texto
+  return pai.appendChild(el)
+}
+
+let timer
+function copiar(texto) {
+  const avisar = (ok) => {
+    aviso.textContent = ok ? `${texto} copiado. Cole no chat!` : `Digite no chat: ${texto}`
+    aviso.hidden = false
+    clearTimeout(timer)
+    timer = setTimeout(() => (aviso.hidden = true), 2500)
+  }
+  if (navigator.clipboard) navigator.clipboard.writeText(texto).then(() => avisar(true), () => avisar(false))
+  else avisar(false)
+}
+
+for (const [id, titulo, itens] of MENU) {
+  const bloco = criar('details', '', menu)
+  bloco.id = id
+  criar('summary', titulo, bloco)
+  for (const item of itens) {
+    if (item[0] === '#') { criar('h2', item.slice(1), bloco); continue }
+    const corte = item.indexOf('|')
+    const cmd = item.slice(0, corte)
+    const linha = criar(cmd ? 'button' : 'p', '', bloco)
+    if (cmd) { criar('b', cmd, linha); linha.onclick = () => copiar(cmd) }
+    criar('small', item.slice(corte + 1), linha)
+  }
+}
+
+const atual = document.getElementById(location.hash.slice(1))
+if (atual) { atual.open = true; atual.scrollIntoView() }
+</script>
+</body>
+</html>
